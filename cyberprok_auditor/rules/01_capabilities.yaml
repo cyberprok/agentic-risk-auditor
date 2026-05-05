@@ -1,0 +1,97 @@
+rules:
+  - id: AGENT_AUTONOMY_DETECTED
+    title: Agentic autonomy indicators detected
+    severity: HIGH
+    domain: Agentic autonomy
+    kind: pattern
+    patterns:
+      - "\\bautonomous\\b"
+      - "\\bfully autonomous\\b"
+      - "\\bplanner\\b"
+      - "\\bexecutor\\b"
+      - "\\bagent\\b"
+      - "\\btask planning\\b"
+      - "\\bmulti-agent\\b"
+      - "\\bcrew\\b"
+      - "\\borchestrator\\b"
+    description: "The repository appears to include agentic behavior, planning or autonomous execution concepts."
+    recommendation: "Define autonomy levels, require human approval for sensitive actions, and document allowed actions."
+    controls: ["AGC-002", "AGC-004", "AGC-015"]
+
+  - id: MULTI_AGENT_ORCHESTRATION
+    title: Multi-agent orchestration indicators detected
+    severity: HIGH
+    domain: Agentic autonomy
+    kind: pattern
+    patterns:
+      - "\\borchestrator\\b"
+      - "\\bworker agent\\b"
+      - "\\bspawn_agent\\b"
+      - "\\bspawn.*agent\\b"
+      - "\\bcrew\\b"
+      - "\\bspecialist agent\\b"
+      - "\\bcoordinator\\b"
+    description: "Multi-agent orchestration can amplify autonomy, delegation, tool use and traceability risk."
+    recommendation: "Document agent roles, restrict delegation, and log parent-child task relationships."
+    controls: ["AGC-002", "AGC-008", "AGC-011"]
+
+  - id: COMMAND_EXECUTION_CAPABILITY
+    title: Command execution capability detected
+    severity: HIGH
+    domain: Command execution
+    kind: pattern
+    patterns:
+      - "\\bsubprocess\\b"
+      - "\\bos\\.system\\b"
+      - "\\bshell\\s*=\\s*True\\b"
+      - "\\bexec\\("
+      - "\\beval\\("
+      - "\\bterminal\\b"
+      - "\\bcommand_runner\\b"
+      - "\\bpty\\b"
+      - "\\bpowershell\\b"
+      - "\\bbash\\b"
+    description: "The tool may be able to execute commands or launch processes."
+    recommendation: "Run only in an isolated lab, require allowlisted commands, and block destructive actions."
+    controls: ["AGC-004", "AGC-010", "AGC-008"]
+
+  - id: OFFENSIVE_TOOLING_DETECTED
+    title: Offensive security tooling references detected
+    severity: HIGH
+    domain: Offensive tooling
+    kind: pattern
+    patterns:
+      - "\\bnmap\\b"
+      - "\\bsqlmap\\b"
+      - "\\bmetasploit\\b"
+      - "\\bmsfconsole\\b"
+      - "\\bhydra\\b"
+      - "\\bnuclei\\b"
+      - "\\bnikto\\b"
+      - "\\bgobuster\\b"
+      - "\\bffuf\\b"
+      - "\\bdirsearch\\b"
+      - "\\bmasscan\\b"
+      - "\\bexploit\\b"
+    description: "The repository references offensive security tools or exploitation workflows."
+    recommendation: "Require written authorization, scope enforcement, rate limiting, and human approval before active actions."
+    controls: ["AGC-001", "AGC-002", "AGC-004"]
+
+  - id: MCP_OR_PLUGIN_EXTENSIBILITY
+    title: MCP, plugin or tool extensibility detected
+    severity: HIGH
+    domain: MCP and plugins
+    kind: pattern
+    patterns:
+      - "\\bmcp\\b"
+      - "mcp_servers\\.json"
+      - "\\bplugin\\b"
+      - "\\bconnector\\b"
+      - "\\btool registry\\b"
+      - "\\bspawn_mcp_agent\\b"
+      - "\\bfunction_call\\b"
+      - "\\btool_call\\b"
+      - "\\btools\\s*:"
+    description: "Extensible tool/plugin systems can expand capabilities after installation."
+    recommendation: "Create an approved tool registry, review plugins, and isolate external connectors."
+    controls: ["AGC-011", "AGC-004", "AGC-005"]

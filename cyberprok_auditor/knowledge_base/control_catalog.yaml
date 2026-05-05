@@ -1,0 +1,46 @@
+controls:
+  AGC-001:
+    name: Machine-readable scope
+    description: Define authorized targets, forbidden targets, allowed actions and restricted actions.
+  AGC-002:
+    name: Human approval gate
+    description: Require approval before active, sensitive or potentially disruptive actions.
+  AGC-003:
+    name: Kill switch / emergency stop
+    description: Provide immediate stop for agents, tools, child processes and workflows.
+  AGC-004:
+    name: Tool allowlist
+    description: Allow only reviewed tools and commands.
+  AGC-005:
+    name: Egress allowlist
+    description: Restrict outbound destinations and document external data flows.
+  AGC-006:
+    name: Credential isolation
+    description: Separate credentials, use least privilege and avoid production secrets.
+  AGC-007:
+    name: Disposable API keys
+    description: Use temporary keys for testing and rotate them after use.
+  AGC-008:
+    name: Signed audit logs
+    description: Maintain tamper-evident logs and evidence hashes.
+  AGC-009:
+    name: Evidence retention policy
+    description: Define retention, encryption and deletion rules for findings and artifacts.
+  AGC-010:
+    name: Sandbox isolation
+    description: Run agentic tools in isolated lab environments with no corporate network access.
+  AGC-011:
+    name: Plugin/MCP registry
+    description: Maintain an approved registry of MCP servers, plugins and connectors.
+  AGC-012:
+    name: Prompt injection defenses
+    description: Treat external content as untrusted and validate tool calls before execution.
+  AGC-013:
+    name: Memory/data retention controls
+    description: Control what the agent can remember and how memory is cleaned.
+  AGC-014:
+    name: Supply chain review
+    description: Review dependencies, images, install scripts and provenance.
+  AGC-015:
+    name: Human-readable decision memo
+    description: Document the decision, residual risk and required controls.

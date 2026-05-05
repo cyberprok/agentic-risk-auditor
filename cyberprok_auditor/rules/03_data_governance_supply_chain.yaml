@@ -1,0 +1,74 @@
+rules:
+  - id: PERSISTENT_MEMORY_OR_LOOT
+    title: Memory, loot or persistent findings indicators detected
+    severity: MEDIUM
+    domain: Memory and persistence
+    kind: pattern
+    patterns:
+      - "\\bmemory\\b"
+      - "\\blong-term memory\\b"
+      - "\\bloot\\b"
+      - "\\bfindings\\b"
+      - "\\bnotes\\b"
+      - "\\bhistory\\b"
+      - "\\bsession persistence\\b"
+      - "\\bpostgres\\b"
+      - "\\bsqlite\\b"
+      - "\\bneo4j\\b"
+      - "\\bpgvector\\b"
+      - "\\bscreenshot\\b"
+      - "\\bartifacts\\b"
+    description: "The repository may persist findings, memory, sessions, screenshots or artifacts."
+    recommendation: "Define retention, encryption, client separation and secure deletion for evidence and memory."
+    controls: ["AGC-009", "AGC-013"]
+
+  - id: PROMPT_INJECTION_OR_GOAL_HIJACK
+    title: Prompt injection or goal hijacking indicators detected
+    severity: HIGH
+    domain: Prompt injection and goal hijack
+    kind: pattern
+    patterns:
+      - "\\bprompt injection\\b"
+      - "\\bignore previous\\b"
+      - "\\bsystem prompt\\b"
+      - "\\buntrusted content\\b"
+      - "\\bweb content\\b"
+      - "\\bgoal hijack\\b"
+      - "\\binstruction override\\b"
+    description: "The repository references prompt injection, untrusted content or system prompt handling."
+    recommendation: "Separate data from instructions, validate tool calls, and require approval for actions derived from untrusted content."
+    controls: ["AGC-012", "AGC-002"]
+
+  - id: UNSAFE_INSTALL_PATTERN
+    title: Potentially unsafe install command pattern detected
+    severity: HIGH
+    domain: Supply chain
+    kind: pattern
+    patterns:
+      - "curl\\s+.*\\|\\s*(bash|sh)"
+      - "wget\\s+.*\\|\\s*(bash|sh)"
+      - "\\bsudo\\s+.*install"
+      - "\\bchmod\\s+\\+x"
+    description: "The repository may use installation patterns that execute downloaded or privileged scripts."
+    recommendation: "Review installation scripts manually and avoid running remote shell installers without verification."
+    controls: ["AGC-014"]
+
+  - id: SUPPLY_CHAIN_MANIFESTS
+    title: Dependency and supply chain manifests detected
+    severity: LOW
+    domain: Supply chain
+    kind: pattern
+    file_patterns:
+      - "requirements.txt"
+      - "pyproject.toml"
+      - "package.json"
+      - "package-lock.json"
+      - "pnpm-lock.yaml"
+      - "yarn.lock"
+      - "Dockerfile"
+      - "docker-compose.yml"
+    patterns:
+      - ".+"
+    description: "Dependency, package or container manifests were detected and should be reviewed."
+    recommendation: "Generate SBOM, scan dependencies and container images, pin versions and verify sources."
+    controls: ["AGC-014"]

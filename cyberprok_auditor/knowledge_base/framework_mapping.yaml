@@ -1,0 +1,93 @@
+framework_mapping:
+  AGENT_AUTONOMY_DETECTED:
+    nist_ai_rmf: ["GOVERN", "MAP", "MANAGE"]
+    iso_42001: ["AI management system governance", "Operational controls"]
+    iso_23894: ["Risk identification", "Risk treatment"]
+    owasp_llm_top10: ["Excessive Agency"]
+    owasp_agentic: ["Tool misuse", "Excessive autonomy"]
+    owasp_apts: ["Graduated autonomy", "Human oversight"]
+    mitre_atlas: ["AI-enabled autonomy abuse"]
+    eu_ai_act: ["Human oversight", "Risk management"]
+    google_saif: ["Secure-by-default AI systems"]
+
+  COMMAND_EXECUTION_CAPABILITY:
+    nist_ai_rmf: ["MAP", "MEASURE", "MANAGE"]
+    iso_42001: ["Operational controls", "Accountability"]
+    iso_23894: ["Risk analysis", "Risk treatment"]
+    owasp_llm_top10: ["Excessive Agency"]
+    owasp_agentic: ["Unexpected code execution", "Tool misuse"]
+    owasp_apts: ["Safety controls", "Scope enforcement"]
+    mitre_atlas: ["Abuse of AI tool execution"]
+    eu_ai_act: ["Human oversight", "Logging"]
+    google_saif: ["Secure tool access", "Least privilege"]
+
+  OFFENSIVE_TOOLING_DETECTED:
+    nist_ai_rmf: ["MAP", "MANAGE"]
+    iso_42001: ["Impact assessment", "Operational controls"]
+    iso_23894: ["Risk evaluation", "Risk treatment"]
+    owasp_agentic: ["Tool misuse"]
+    owasp_apts: ["Scope enforcement", "Safety controls"]
+    mitre_atlas: ["AI-enabled offensive operations"]
+    eu_ai_act: ["Risk management", "Human oversight"]
+    google_saif: ["Abuse prevention"]
+
+  LLM_PROVIDER_CREDENTIALS:
+    nist_ai_rmf: ["GOVERN", "MAP", "MANAGE"]
+    iso_42001: ["Resource governance", "Security controls"]
+    iso_23894: ["Risk treatment"]
+    owasp_llm_top10: ["Sensitive Information Disclosure", "Supply Chain"]
+    owasp_agentic: ["Identity and privilege abuse"]
+    owasp_apts: ["Supply chain trust"]
+    mitre_atlas: ["Credential access"]
+    eu_ai_act: ["Data governance", "Technical documentation"]
+    google_saif: ["Access control", "Secret management"]
+
+  MCP_OR_PLUGIN_EXTENSIBILITY:
+    nist_ai_rmf: ["GOVERN", "MAP", "MEASURE", "MANAGE"]
+    iso_42001: ["Change management", "Third-party controls"]
+    iso_23894: ["Risk identification", "Monitoring"]
+    owasp_llm_top10: ["Supply Chain", "Excessive Agency"]
+    owasp_agentic: ["Agentic supply chain", "Tool misuse"]
+    owasp_apts: ["Supply chain trust", "Manipulation resistance"]
+    mitre_atlas: ["Supply chain compromise"]
+    eu_ai_act: ["Post-market monitoring", "Human oversight"]
+    google_saif: ["Secure supply chain"]
+
+  PROMPT_INJECTION_OR_GOAL_HIJACK:
+    nist_ai_rmf: ["MEASURE", "MANAGE"]
+    iso_42001: ["Operational monitoring"]
+    iso_23894: ["Risk analysis"]
+    owasp_llm_top10: ["Prompt Injection"]
+    owasp_agentic: ["Goal hijacking"]
+    owasp_apts: ["Manipulation resistance"]
+    mitre_atlas: ["Prompt injection"]
+    eu_ai_act: ["Robustness", "Human oversight"]
+    google_saif: ["Adversarial testing"]
+
+  MISSING_MACHINE_READABLE_SCOPE:
+    nist_ai_rmf: ["GOVERN", "MAP", "MANAGE"]
+    iso_42001: ["Policy and objectives", "Operational planning"]
+    iso_23894: ["Risk treatment"]
+    owasp_apts: ["Scope enforcement"]
+    mitre_atlas: ["Mitigation: constrain operation"]
+    eu_ai_act: ["Risk management", "Human oversight"]
+    google_saif: ["Policy enforcement"]
+
+  MISSING_HUMAN_APPROVAL_GATE:
+    nist_ai_rmf: ["GOVERN", "MANAGE"]
+    iso_42001: ["Accountability", "Human oversight"]
+    iso_23894: ["Risk treatment"]
+    owasp_llm_top10: ["Excessive Agency"]
+    owasp_agentic: ["Tool misuse"]
+    owasp_apts: ["Human oversight"]
+    eu_ai_act: ["Human oversight"]
+    google_saif: ["Human control points"]
+
+  MISSING_KILL_SWITCH:
+    nist_ai_rmf: ["MANAGE"]
+    iso_42001: ["Operational control", "Incident response"]
+    iso_23894: ["Risk treatment", "Monitoring"]
+    owasp_apts: ["Safety controls"]
+    owasp_agentic: ["Unexpected execution"]
+    eu_ai_act: ["Human oversight", "Post-market monitoring"]
+    google_saif: ["Fail-safe design"]

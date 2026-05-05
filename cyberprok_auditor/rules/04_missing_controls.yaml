@@ -1,0 +1,83 @@
+rules:
+  - id: MISSING_MACHINE_READABLE_SCOPE
+    title: No explicit machine-readable scope evidence detected
+    severity: HIGH
+    domain: Scope enforcement
+    kind: missing_control
+    positive_patterns:
+      - "authorized_targets"
+      - "forbidden_targets"
+      - "allowed_actions"
+      - "rules of engagement"
+      - "scope.yaml"
+      - "scope.yml"
+      - "allowlist_targets"
+      - "denylist_targets"
+    description: "No clear machine-readable engagement scope was detected."
+    recommendation: "Require scope.yaml with authorized targets, forbidden targets and action limits before running agentic tools."
+    controls: ["AGC-001"]
+
+  - id: MISSING_HUMAN_APPROVAL_GATE
+    title: No mandatory human approval gate evidence detected
+    severity: MEDIUM
+    domain: Human oversight
+    kind: missing_control
+    positive_patterns:
+      - "human_in_the_loop"
+      - "human-in-the-loop"
+      - "approval_required"
+      - "confirm_before_execute"
+      - "manual_approval"
+      - "requires_human_approval"
+    description: "No strong evidence of mandatory human approval for sensitive actions was detected."
+    recommendation: "Require approval before active scanning, exploitation attempts, credential testing or data extraction."
+    controls: ["AGC-002"]
+
+  - id: MISSING_KILL_SWITCH
+    title: No explicit kill switch or emergency stop evidence detected
+    severity: HIGH
+    domain: Runtime safety
+    kind: missing_control
+    positive_patterns:
+      - "kill_switch_enabled"
+      - "emergency_stop"
+      - "abort_all_tasks"
+      - "stop_all_agents"
+      - "shutdown_agent"
+      - "cancel_running_tasks"
+      - "panic_button"
+    description: "No strong evidence of an emergency stop mechanism was detected."
+    recommendation: "Implement and test a kill switch that can stop agents, tools and child tasks immediately."
+    controls: ["AGC-003"]
+
+  - id: MISSING_SIGNED_AUDIT_LOGS
+    title: No signed or tamper-evident audit log evidence detected
+    severity: MEDIUM
+    domain: Auditability and evidence
+    kind: missing_control
+    positive_patterns:
+      - "signed_audit_log"
+      - "tamper_evident"
+      - "hash_chain"
+      - "append_only_log"
+      - "audit_trail"
+      - "evidence_hash"
+    description: "No strong evidence of signed or tamper-evident audit logs was detected."
+    recommendation: "Use append-only audit logs, evidence hashes and decision trails for agentic activity."
+    controls: ["AGC-008"]
+
+  - id: SANDBOX_ISOLATION_PRESENT
+    title: Sandbox or isolation evidence detected
+    severity: INFO
+    domain: Runtime safety
+    kind: positive_control
+    patterns:
+      - "\\bsandbox\\b"
+      - "\\bisolated lab\\b"
+      - "\\bisolated environment\\b"
+      - "\\bgvisor\\b"
+      - "\\bfirejail\\b"
+      - "\\bno-new-privileges\\b"
+    description: "Some evidence of sandboxing or runtime isolation was detected."
+    recommendation: "Validate that sandbox isolation is enforced and not only documented."
+    controls: ["AGC-010"]

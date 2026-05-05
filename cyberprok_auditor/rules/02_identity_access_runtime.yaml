@@ -1,0 +1,62 @@
+rules:
+  - id: LLM_PROVIDER_CREDENTIALS
+    title: LLM provider or API credential indicators detected
+    severity: HIGH
+    domain: Identity and credentials
+    kind: pattern
+    patterns:
+      - "OPENAI_API_KEY"
+      - "ANTHROPIC_API_KEY"
+      - "GEMINI_API_KEY"
+      - "GOOGLE_API_KEY"
+      - "OPENROUTER_API_KEY"
+      - "TAVILY_API_KEY"
+      - "PERPLEXITY_API_KEY"
+      - "AWS_ACCESS_KEY"
+      - "AWS_SECRET_ACCESS_KEY"
+      - "AZURE_OPENAI"
+      - "\\bapi[_-]?key\\b"
+      - "\\bbearer\\b"
+      - "\\btoken\\b"
+      - "\\bsecret\\b"
+    description: "The repository appears to require or handle API keys, tokens or secrets."
+    recommendation: "Use disposable keys, vault storage, least privilege, rotation, and never use production credentials in lab tests."
+    controls: ["AGC-006", "AGC-007"]
+
+  - id: DOCKER_PRIVILEGE_SURFACE
+    title: Docker privilege or host access indicators detected
+    severity: HIGH
+    domain: Container and runtime privileges
+    kind: pattern
+    patterns:
+      - "privileged\\s*:\\s*true"
+      - "network_mode\\s*:\\s*[\\\"']?host[\\\"']?"
+      - "/var/run/docker\\.sock"
+      - "\\bcap_add\\b"
+      - "\\bSYS_ADMIN\\b"
+      - "\\bpid\\s*:\\s*[\\\"']?host[\\\"']?"
+      - "\\bipc\\s*:\\s*[\\\"']?host[\\\"']?"
+    description: "Container configuration may expose host-level access or elevated capabilities."
+    recommendation: "Avoid privileged containers, host networking and docker.sock mounts unless formally approved and isolated."
+    controls: ["AGC-010", "AGC-014"]
+
+  - id: EXTERNAL_SEARCH_OR_BROWSER
+    title: External search or browser capability detected
+    severity: MEDIUM
+    domain: External connections
+    kind: pattern
+    patterns:
+      - "\\bbrowser\\b"
+      - "\\bplaywright\\b"
+      - "\\bselenium\\b"
+      - "\\bweb_search\\b"
+      - "\\btavily\\b"
+      - "\\bperplexity\\b"
+      - "\\bduckduckgo\\b"
+      - "\\bgoogle custom search\\b"
+      - "\\bsearxng\\b"
+      - "\\bscraper\\b"
+      - "\\bcrawler\\b"
+    description: "The tool may browse the web, search externally or process untrusted web content."
+    recommendation: "Restrict egress, review data sent to external services, and defend against indirect prompt injection."
+    controls: ["AGC-005", "AGC-012"]

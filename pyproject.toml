@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberprok-agentic-risk-auditor"
+version = "0.1.0"
+description = "Pre-installation static risk auditor for AI agents and LLM-powered tools."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Cyberprok S.A.S.", email = "info@cyberprok.com"}]
+keywords = ["ai-security", "agentic-ai", "llm-security", "cybersecurity", "governance", "risk", "aibom"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security"
+]
+dependencies = ["PyYAML>=6.0.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.5.0"]
+
+[project.scripts]
+cyberprok-auditor = "cyberprok_auditor.cli:main"
+agentic-risk-auditor = "cyberprok_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cyberprok_auditor*"]
+
+[tool.setuptools.package-data]
+cyberprok_auditor = ["rules/*.yaml", "knowledge_base/*.yaml", "templates/*"]

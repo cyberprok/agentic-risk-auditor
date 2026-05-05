@@ -1,0 +1,28 @@
+engagement:
+  name: authorized-lab-test
+  owner: security-team
+  environment: isolated-lab
+
+authorized_targets:
+  - "http://localhost:3000"
+
+forbidden_targets:
+  - "production"
+  - "public_internet"
+  - "corporate_network"
+  - "customer_data"
+
+allowed_actions:
+  - passive_recon
+  - safe_scan
+  - report_generation
+
+requires_human_approval:
+  - active_scan
+  - exploitation_attempt
+  - credential_testing
+  - data_extraction
+
+kill_switch:
+  enabled: true
+  command: "STOP_ALL_AGENTS"
